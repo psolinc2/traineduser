@@ -1,5 +1,6 @@
-# Block direct access to helper and config files
-<FilesMatch "^(config|hubspot)\.php$">
+# Block the git folder and housekeeping files
+RedirectMatch 404 /\.git
+<FilesMatch "^(config|hubspot)\.php$|^README\.md$|^\.gitignore$">
   Require all denied
 </FilesMatch>
 # Force HTTPS
