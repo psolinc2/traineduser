@@ -1,0 +1,8 @@
+# Block direct access to helper and config files
+<FilesMatch "^(config|hubspot)\.php$">
+  Require all denied
+</FilesMatch>
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

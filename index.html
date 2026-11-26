@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrainedUser</title>
+<meta name="description" content="Managed security awareness training for law firms, with the evidence your cyber insurer and clients ask for. By Promising Solutions, Los Angeles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, written for a managing partner who has 2 minutes.
+   IDEA: the page behaves like the monthly evidence report a firm hands its insurer.
+   PICTURE: a sample evidence report sheet: completion, phishing results, policy sign-offs.
+   COLOUR and TYPE: Promising Solutions brand: PS blue gradient, black wordmark ink, white panels; Red Hat Display + Red Hat Text.
+   LAYOUT: blue hero with report sheet, then problem, included, steps, pricing calculator, FAQ, start form. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1530,#e8ecf7);--muted:light-dark(#4f5873,#a9b3cc);
+--band:#0b0f19;--ps1:#1597f2;--ps2:#0a5fe0;--ps3:#0846b5;--band2:light-dark(#eef2fa,#0d1a3d);--panel:light-dark(#ffffff,#0f1d44);--line:light-dark(#d9dfec,#22325e);
+--mag:light-dark(#0a5fe0,#4da3ff);--mag-d:light-dark(#0846b5,#7cbcff);--alert:#d92d20;--ok:light-dark(#0f7a4a,#3fcf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,84px) 0}
+.alt{background:var(--band2)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+/* header */
+header{background:var(--band);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #1d2433}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font:700 20px "Red Hat Display",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:22px;height:22px}
+.brand small{font:500 13px "Red Hat Text",sans-serif;color:#b7c0d4;margin-left:4px;display:inline-flex;align-items:center;gap:6px}.ps{display:inline-grid;place-items:center;width:22px;height:18px;border-radius:4px;background:linear-gradient(160deg,var(--ps1),var(--ps2));color:#fff;font:800 10px/1 "Red Hat Display",sans-serif}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:#c9d1e2;font-size:15px;font-weight:500}nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:8px;background:var(--ps2);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--ps3)}.hero .btn:not(.ghost){background:#fff;color:var(--ps3)}.hero .btn:not(.ghost):hover{background:#e8f1ff}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff}.btn.ghost:hover{border-color:#fff}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px;color:#fff}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--ps2) 0%,var(--ps3) 70%,#06307d 100%);color:#fff;padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{color:#fff}
+.hero .lead{font-size:20px;color:#e3eeff;max-width:34em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.hero .fine{font-size:14px;color:#cfe0ff}
+/* report sheet */
+.sheet{background:#fff;color:#0e1530;border-radius:12px;padding:26px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);position:relative}
+.sheet::after{content:"";position:absolute;inset:auto 14px -10px 14px;height:10px;background:#dfe5f3;border-radius:0 0 10px 10px;z-index:-1}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #0b0f19;padding-bottom:12px;margin-bottom:14px}
+.sheet .top b{font:700 17px "Red Hat Display",sans-serif;display:block}
+.sheet .top span{font-size:13px;color:#4f5873}
+.tag{font-size:12px;font-weight:700;background:#e6f0ff;color:#0846b5;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.big div{background:#f3f6fc;border-radius:8px;padding:12px}
+.big strong{display:block;font:700 clamp(24px,3vw,30px)/1 "Red Hat Display",sans-serif}
+.big .m{color:var(--alert)}
+.big span{font-size:13px;color:#4f5873;line-height:1.3;display:block;margin-top:6px}
+.rows{list-style:none;margin:0;padding:0;font-size:14px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #e6eaf3}
+.meter{height:8px;background:#e6eaf3;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#1597f2,#0a5fe0);border-radius:99px;transform-origin:left;animation:grow 1.1s ease-out both}
+.rows em{font-style:normal;text-align:right;font-weight:700;white-space:nowrap}
+.sheet .sign{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px;color:#4f5873;flex-wrap:wrap}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.meter i{animation:none}html{scroll-behavior:auto}}
+/* sections */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card p{color:var(--muted);margin:0}
+.kicker{color:var(--mag);font-weight:700;font-size:15px;margin-bottom:8px}
+.intro{max-width:44em;color:var(--muted);font-size:18px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:12px 0 12px 34px;border-top:1px solid var(--line);position:relative}
+.checks li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:8px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.checks b{display:block}.checks span{color:var(--muted);font-size:15px}
+.who{font-size:14px;font-weight:700;color:var(--muted);margin:22px 0 4px}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ps2);padding-top:14px}
+.steps li::before{content:counter(s);font:700 30px "Red Hat Display",sans-serif;color:var(--mag);display:block;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:15px;margin:0}
+/* pricing */
+.calc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 8px;font-weight:700}
+.calc input{width:110px;min-height:46px;font:700 18px inherit;font-family:inherit;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:20px}.plans.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
+.plan.pick{border:2px solid var(--ps2);box-shadow:0 18px 40px -24px rgba(10,95,224,.6)}
+.plan .badge{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--ps2);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.plan h3{margin-bottom:4px}
+.price{font:700 40px/1.1 "Red Hat Display",sans-serif;margin:10px 0 2px;white-space:nowrap}
+.price small{font:500 16px "Red Hat Text",sans-serif;color:var(--muted)}
+.est{font-size:15px;color:var(--muted);min-height:24px;margin-bottom:12px}.est b{color:var(--ink)}
+.plan ul{padding-left:20px;margin:0 0 20px;color:var(--muted);font-size:15px;flex:1}.plan li{margin-bottom:6px}
+.plan .btn{width:100%}
+.plan .btn.line{background:transparent;color:var(--ink);border:2px solid var(--line)}.plan .btn.line:hover{border-color:var(--mag)}
+/* faq */
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--mag)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--muted);margin:10px 0 0;max-width:48em}
+/* form */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+input,select{width:100%;min-height:46px;font:16px inherit;font-family:inherit;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.full{grid-column:1/-1}
+.hp{position:absolute;left:-9999px}
+.msg{grid-column:1/-1;font-weight:700;min-height:24px}
+.msg.err{color:var(--alert)}
+footer{background:var(--band);color:#b7c0d4;font-size:14px;padding:32px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:900px){.hero .wrap,.split{grid-template-columns:1fr}.cols,.plans,.plans.two{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:not(.btn){display:none}}
+@media(max-width:600px){form{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.big{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet{padding:18px}.rows li{grid-template-columns:minmax(0,1fr) 60px 40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TrainedUser home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1597f2"/><stop offset="1" stop-color="#0a5fe0"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#g)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      TrainedUser <small>by <span class="ps">PS</span>Promising Solutions</small>
+    </a>
+    <nav>
+      <a href="#included">What's included</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#start">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>The security training records your cyber insurer asks for.</h1>
+      <p class="lead">Monthly training and phishing tests for every attorney and staff member, managed for you. Each month you get a report you can hand to your insurer, your clients and your auditors.</p>
+      <div class="cta-row">
+        <a class="btn" href="#start">Start in a week</a>
+        <a class="btn ghost" href="#pricing">See pricing</a>
+      </div>
+      <p class="fine">Works on any computer or phone. Nothing to install. Month to month.</p>
+    </div>
+    <figure class="sheet" aria-label="Sample monthly evidence report">
+      <div class="top">
+        <div><b>Monthly evidence report</b><span>Example law firm · 18 users · October</span></div>
+        <span class="tag">Sample</span>
+      </div>
+      <div class="big">
+        <div><strong>94%</strong><span>training completed</span></div>
+        <div><strong class="m">2</strong><span>clicked the phishing test</span></div>
+        <div><strong>18/18</strong><span>policies acknowledged</span></div>
+      </div>
+      <ul class="rows">
+        <li><span>Monthly lesson: invoice and wire fraud</span><span class="meter"><i style="width:94%"></i></span><em>94%</em></li>
+        <li><span>Phishing test: fake shared-document alert</span><span class="meter"><i style="width:89%"></i></span><em>89%</em></li>
+        <li><span>Reported the test email</span><span class="meter"><i style="width:61%"></i></span><em>61%</em></li>
+        <li><span>Wire verification policy acknowledged</span><span class="meter"><i style="width:100%"></i></span><em>100%</em></li>
+        <li><span>Follow-up done for those who clicked</span><span class="meter"><i style="width:100%"></i></span><em>2/2</em></li>
+      </ul>
+      <div class="sign"><span>Prepared by Promising Solutions</span><span>Ready for insurer and client questionnaires</span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The question is already on your renewal form.</h2>
+    <p class="intro">Cyber insurers and corporate clients now ask whether everyone in the firm is trained and tested. Saying yes isn't enough. They want to see records.</p>
+    <div class="cols">
+      <div class="card"><div class="kicker">Insurance</div><h3>Underwriters ask for proof</h3><p>Renewal forms ask about regular training and phishing tests for everyone with access to client data. If the firm's answer doesn't match what's in place, a claim can be harder to collect.</p></div>
+      <div class="card"><div class="kicker">Wire fraud</div><h3>One email can cost a settlement</h3><p>Fake payment instructions are the most expensive email a firm can receive. Staff need to know the callback rule and use it every time.</p></div>
+      <div class="card"><div class="kicker">Clients</div><h3>Security questionnaires keep getting longer</h3><p>Outside counsel guidelines and client audits ask for training records. You'll have them ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="included">
+  <div class="wrap split">
+    <div>
+      <h2>What's included</h2>
+      <p class="intro">The training runs on a leading managed platform. We set it up, run it, follow up with your people and keep the records.</p>
+      <p class="who">Who does what</p>
+      <p style="color:var(--muted)">You approve the user list once. Promising Solutions does the rest and sends you one report a month.</p>
+    </div>
+    <ul class="checks">
+      <li><b>Short monthly lessons</b><span>A few minutes a month. On any device, with nothing to install.</span></li>
+      <li><b>Monthly phishing tests based on real attacks</b><span>Scenarios come from what the security team behind the platform is seeing in live attacks, spread across the month so staff can't warn each other.</span></li>
+      <li><b>Wire and payment verification policy</b><span>A written callback procedure, delivered as a short lesson every user must complete and acknowledge. Tracked by name.</span></li>
+      <li><b>Follow-up for anyone who clicks</b><span>They're assigned a short recovery lesson automatically, with reminders until it's done. You don't have to have the conversation.</span></li>
+      <li><b>Monthly evidence report</b><span>Completion, phishing results and policy acknowledgments, with a one-page summary from us on top. Ready to attach to insurer and client questionnaires.</span></li>
+      <li><b>Automatic user list</b><span>Connected to your Microsoft 365. New hires are added, departures are removed.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Live in about a week</h2>
+    <ol class="steps">
+      <li><h3>Sign up</h3><p>Pick a plan and enter your user count. Pay by card or ACH.</p></li>
+      <li><h3>Connect</h3><p>Your Microsoft 365 admin approves one connection. If you have no admin, we walk you through it in 10 minutes.</p></li>
+      <li><h3>Kick off</h3><p>Everyone gets a welcome email, the first lesson and the wire policy to sign.</p></li>
+      <li><h3>Report</h3><p>Tests run each month. You get the evidence report on the first business day.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="pricing">
+  <div class="wrap">
+    <h2>Two plans, priced per user</h2>
+    <p class="intro">Month to month. 10-user minimum. Annual prepay gets one month free. Works alongside your current IT provider.</p>
+    <div class="calc"><label for="users" style="margin:0">Users at your firm</label><input id="users" type="number" min="1" max="500" value="18" inputmode="numeric"></div>
+    <div class="plans two">
+      <div class="plan">
+        <h3>Insurance-Ready Training</h3>
+        <div class="price">$9 <small>/user/month</small></div>
+        <div class="est" data-rate="9"></div>
+        <ul><li>Short monthly lessons on any device</li><li>Monthly phishing tests based on real attacks</li><li>Wire verification and acceptable-use policies, acknowledged and tracked</li><li>Automatic recovery lesson for anyone who clicks</li><li>Monthly evidence report for insurers and clients</li><li>User list synced from Microsoft 365</li></ul>
+        <a class="btn" href="#start" data-plan="Training">Start training</a>
+      </div>
+      <div class="plan pick">
+        <span class="badge">What insurers ask for</span>
+        <h3>Insurance-Ready Security</h3>
+        <div class="price">$45 <small>/user/month</small></div>
+        <div class="est" data-rate="45"></div>
+        <ul><li>Everything in Training</li><li>24/7 monitoring of Microsoft 365 accounts for takeovers, unauthorized logins and malicious inbox rules</li><li>Managed endpoint detection and response with a 24/7 security operations center, on up to 2 computers per user</li><li>Threats contained by the security operations center, cleanup by us. Major incident recovery is billed separately.</li><li>Quarterly security report for the managing partner</li></ul>
+        <p style="font-size:14px;color:var(--muted);margin:-8px 0 14px">Servers add $25/month each.</p>
+        <a class="btn" href="#start" data-plan="Security">Get Security</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="full-it" style="border-bottom:1px solid var(--line);padding-block:clamp(28px,4vw,44px)">
+  <div class="wrap">
+    <p style="margin:0;color:var(--muted);max-width:60em"><b style="color:var(--ink)">No IT provider?</b> TrainedUser is run by Promising Solutions, which has supported Los Angeles law firms for over 20 years. If you need full IT support, see <a href="https://promising-solutions.com">promising-solutions.com</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:900px">
+    <h2>Questions firms ask</h2>
+    <details><summary>Do we need to switch IT providers?</summary><p>No. TrainedUser works alongside whoever supports your firm today. We only need a one-time approval in your Microsoft 365.</p></details>
+    <details><summary>How much time does it take from attorneys?</summary><p>A few minutes a month for the lesson. The phishing tests arrive like normal email and take no time unless someone clicks.</p></details>
+    <details><summary>What happens when someone clicks a test?</summary><p>They see a short explanation right away and get a brief refresher lesson. We handle the follow-up. You see the result in the monthly report.</p></details>
+    <details><summary>Will this satisfy our cyber insurance requirement?</summary><p>It covers the training and phishing-test questions most applications ask, and the monthly report gives you records to back up your answers. We can't promise what a specific carrier will accept. Your broker can confirm that.</p></details>
+    <details><summary>We don't use Microsoft 365.</summary><p>Tell us what you use when you sign up. Without Microsoft 365 we load and update your user list for you.</p></details>
+    <details><summary>Can we cancel?</summary><p>Yes, month to month. Your past reports are yours to keep.</p></details>
+  </div>
+</section>
+
+<section class="band alt" id="start">
+  <div class="wrap split">
+    <div>
+      <h2>Get started</h2>
+      <p class="intro">Tell us about the firm. You'll go straight to secure checkout. We email setup instructions within one business day.</p>
+      <p style="color:var(--muted)">Questions first? Email <a href="mailto:hello@traineduser.com">hello@traineduser.com</a> (hello@traineduser.com).</p>
+    </div>
+    <form id="signup" novalidate>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-firm">Firm</label><input id="f-firm" name="firm" autocomplete="organization" required></div>
+      <div><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-users">Number of users</label><input id="f-users" name="users" type="number" min="1" max="500" value="18" inputmode="numeric" required></div>
+      <div class="full"><label for="f-plan">Plan</label>
+        <select id="f-plan" name="plan"><option value="Security">Insurance-Ready Security</option><option value="Training">Insurance-Ready Training</option></select></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full"><button class="btn" type="submit" style="width:100%">Continue</button></div>
+      <p class="msg" id="f-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>TrainedUser is a service of Promising Solutions, Los Angeles.</span>
+    <span><a href="https://promising-solutions.com">promising-solutions.com</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const users = document.getElementById('users');
+  const fUsers = document.getElementById('f-users');
+  const plan = document.getElementById('f-plan');
+  const msg = document.getElementById('f-msg');
+  const fmt = n => '$' + n.toLocaleString('en-US');
+  const update = () => {
+    const n = Math.max(1, parseInt(users.value, 10) || 1);
+    const billed = Math.max(10, n);
+    document.querySelectorAll('.est[data-rate]').forEach(el => {
+      const r = +el.dataset.rate;
+      el.innerHTML = '<b>' + fmt(billed * r) + '/month</b> for ' + n + ' user' + (n === 1 ? '' : 's') + (n < 10 ? ' (10-user minimum)' : '');
+    });
+  };
+  users.addEventListener('input', () => { update(); fUsers.value = users.value; });
+  document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { plan.value = a.dataset.plan; }));
+  update();
+
+  document.getElementById('signup').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    msg.className = 'msg';
+    if (!f.name.value.trim() || !f.firm.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value)) {
+      msg.className = 'msg err'; msg.textContent = 'Please fill in your name, firm and a valid work email.'; return;
+    }
+    msg.textContent = 'Sending...';
+    try {
+      const r = await fetch('submit.php', { method: 'POST', body: new FormData(f) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Something went wrong.');
+      if (d.redirect) { msg.textContent = 'Taking you to secure checkout...'; location.href = d.redirect; }
+      else msg.textContent = 'Thanks. We will email you within one business day.';
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = 'This preview can\'t send. On the live site this goes to checkout.';
+    }
+  });
+}
+</script>
+</body>
+</html>
