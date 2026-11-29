@@ -99,6 +99,8 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px;color:#fff}
 .plan .btn{width:100%}
 .plan .btn.line{background:transparent;color:var(--ink);border:2px solid var(--line)}.plan .btn.line:hover{border-color:var(--mag)}
 /* plan details */
+.paybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px;font-size:14px;color:var(--muted)}.paybar .lock{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);margin-right:4px}.paybar .lock svg{width:16px;height:16px;color:var(--ok)}.paybar .pm{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 9px;white-space:nowrap;font-weight:500}
+
 .scenario{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ps2);border-radius:10px;padding:18px 22px;margin:22px 0 6px;max-width:900px}.scenario h3{margin-bottom:8px}.scenario p{color:var(--muted);margin:0 0 10px}.scenario p:last-child{margin:0}.scenario b{color:var(--ink)}
 
 .stack-tag{font-size:14px;color:var(--muted);margin:-2px 0 6px;line-height:1.4}
@@ -282,6 +284,10 @@ footer a{color:#fff}
         <a class="btn" href="#start" data-plan="Security">Get Security</a>
       </div>
     </div>
+    <div class="paybar" aria-label="Payment methods accepted">
+      <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Secure checkout by Stripe</span>
+      <span class="pm">Visa</span><span class="pm">Mastercard</span><span class="pm">American Express</span><span class="pm">Discover</span><span class="pm">ACH bank transfer</span>
+    </div>
   </div>
 </section>
 
@@ -321,6 +327,12 @@ footer a{color:#fff}
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="full"><button class="btn" type="submit" style="width:100%">Continue</button></div>
       <p class="msg" id="f-msg" role="status"></p>
+      <div class="full"><div class="paybar" aria-label="Payment methods accepted">
+          <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Secure checkout by Stripe</span>
+          <span class="pm">Visa</span><span class="pm">Mastercard</span><span class="pm">American Express</span><span class="pm">Discover</span><span class="pm">ACH bank transfer</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Payments are processed by Stripe. Your card and bank details go directly to Stripe and are never stored on our servers. Promo code? Add it on the checkout page.</p>
+      </div>
     </form>
   </div>
 </section>
