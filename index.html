@@ -99,6 +99,8 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px;color:#fff}
 .plan .btn{width:100%}
 .plan .btn.line{background:transparent;color:var(--ink);border:2px solid var(--line)}.plan .btn.line:hover{border-color:var(--mag)}
 /* plan details */
+.scenario{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ps2);border-radius:10px;padding:18px 22px;margin:22px 0 6px;max-width:900px}.scenario h3{margin-bottom:8px}.scenario p{color:var(--muted);margin:0 0 10px}.scenario p:last-child{margin:0}.scenario b{color:var(--ink)}
+
 .stack-tag{font-size:14px;color:var(--muted);margin:-2px 0 6px;line-height:1.4}
 details.more{border:0;border-top:1px solid var(--line);padding:10px 0 4px;margin:0 0 16px}
 details.more:last-of-type{border-bottom:0}
@@ -226,8 +228,14 @@ footer a{color:#fff}
 <section class="band alt" id="pricing">
   <div class="wrap">
     <h2>Two plans, priced per user</h2>
-    <p class="intro">Training is where security starts: most attacks begin with an email someone clicks. Security adds people watching your accounts and computers around the clock, and stepping in when something gets through.</p>
+    <p class="intro">Training is where security starts: most attacks begin with an email someone clicks. And with your people working from the office, from home and from their phones, the office walls aren't the boundary anymore. The person in the chair is. Security adds people watching your accounts and computers around the clock, and stepping in when something gets through.</p>
     <p style="color:var(--muted);font-size:15px">Month to month. 10-user minimum. Annual prepay gets one month free. Works alongside your current IT provider.</p>
+    <div class="scenario">
+      <h3>How it plays out</h3>
+      <p>A "client" emails new wire instructions the day before a closing.</p>
+      <p><b>With Training:</b> your assistant recognizes the signs (the urgency, the changed account, a reply address that's slightly off), calls the client back on the number in the file, and the wire never goes out.</p>
+      <p><b>With Security:</b> sometimes the email really does come from a real mailbox, because an attacker already logged in to one of your accounts and quietly set up a rule to intercept wire emails. The 24/7 team spots the break-in, locks the account and cuts off the attacker's access, often before anyone at the firm notices.</p>
+    </div>
     <div class="calc"><label for="users" style="margin:0">Users at your firm</label><input id="users" type="number" min="1" max="500" value="18" inputmode="numeric"></div>
     <div class="plans two">
       <div class="plan">
@@ -235,11 +243,13 @@ footer a{color:#fff}
         <p class="stack-tag">Security awareness training</p>
         <div class="price">$9 <small>/user/month</small></div>
         <div class="est" data-rate="9"></div>
-        <ul><li>Short monthly lessons on any device</li><li>Monthly phishing tests based on real attacks</li><li>Automatic follow-up lesson for anyone who clicks</li><li>Wire verification and acceptable-use policies, acknowledged and tracked</li><li>Monthly evidence report for insurers and clients</li></ul>
+        <ul><li>Short monthly lessons on any device, in the office or at home</li><li>Training on AI-era scams and new technology: deepfake calls, AI-written phishing, AI answers you shouldn't trust</li><li>Monthly phishing tests based on real attacks</li><li>Automatic follow-up lesson for anyone who clicks</li><li>Wire verification and acceptable-use policies, acknowledged and tracked</li><li>Monthly evidence report for insurers and clients</li></ul>
         <details class="more"><summary>More details</summary>
           <dl>
             <dt>What it protects against</dt><dd>The way most attacks start: a convincing email, a fake login page, a fake invoice or a "new wire instructions" message. Training teaches every person at the firm to recognize these and report them instead of clicking.</dd>
             <dt>Monthly lessons</dt><dd>A few minutes each month, in plain language, on a phone or computer. Nothing to install. Everyone signs in with their existing Microsoft 365 account.</dd>
+            <dt>AI and new technology</dt><dd>Attackers now use AI to write flawless phishing emails and to clone voices and faces on calls. Lessons cover deepfake voice and video, AI-generated scams, and checking what AI tools tell you before relying on it, with new topics added as threats change.</dd>
+            <dt>Wherever they work</dt><dd>Training follows the person, not the building: the same protection whether someone is at their desk, at home or on their phone between hearings.</dd>
             <dt>Phishing tests</dt><dd>Realistic fake phishing emails, spread across the month so staff can't warn each other. You see who clicked, who entered a password and who reported it.</dd>
             <dt>Follow-up for clickers</dt><dd>Anyone who falls for a test gets a short lesson right away, with reminders until it's done. No awkward conversation needed.</dd>
             <dt>Policies</dt><dd>A written wire and payment verification procedure (call back on a known number before any change to payment details) and an acceptable-use policy. Every user completes and acknowledges them, tracked by name.</dd>
