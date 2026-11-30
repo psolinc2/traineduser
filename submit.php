@@ -57,11 +57,8 @@ if ($NOTIFY_EMAIL) {
 
 // 3) Stripe Checkout
 if (!$STRIPE_SECRET || !$PRICES[$plan]['id']) { // lead captured; checkout not configured yet
-    out(['ok' => true, 'diag' => [
-        'secrets_file' => is_file(dirname(__DIR__) . '/traineduser-secrets.php'),
-        'stripe_key'   => $STRIPE_SECRET ? substr($STRIPE_SECRET, 0, 8) . '...' : 'missing',
-        'price'        => $PRICES[$plan]['id'] ? 'set' : 'missing',
-    ]]);
+    error_log('TrainedUser: Stripe not configured (key or price missing)');
+    out(['ok' => true]);
 }
 
 $meta = ['firm' => $firm, 'plan' => $plan, 'users' => (string)$users, 'hs_deal_id' => (string)$dealId];
@@ -96,4 +93,5 @@ $res = json_decode(curl_exec($ch), true);
 curl_close($ch);
 
 if (!empty($res['url'])) out(['ok' => true, 'redirect' => $res['url']]);
-out(['ok' => true, 'diag' => ['stripe_error' => $res['error']['message'] ?? 'no response']]); // lead and deal exist even if Stripe failed
+error_log('TrainedUser Stripe error: ' . ($res['error']['message'] ?? 'no response'));
+out(['ok' => true]); // lead and deal exist even if Stripe failed
